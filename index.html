@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sarangi! 🎂</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff3f6;
+            color: #402638;
+            overflow-x: hidden;
+        }
+        
+        .page {
+            min-height: 100vh;
+            display: none;
+            padding: 35px 20px;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .page.active {
+            display: flex;
+            animation: appear .7s ease;
+        }
+        
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: 15px;
+        }
+        
+        p {
+            line-height: 1.8;
+        }
+        
+        .subtitle {
+            color: #94677e;
+            margin: 15px 0 25px;
+        }
+        
+        .emoji {
+            font-size: 65px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+        
+        .btn {
+            background: #e85d91;
+            border: none;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: .3s;
+            box-shadow: 0 7px 20px #e85d9140;
+        }
+        
+        .btn:hover {
+            transform: translateY(-4px) scale(1.04);
+            background: #d9437c;
+        }
+        
+        .secondary {
+            background: #fff;
+            color: #d9437c;
+            border: 1px solid #f4b5cb;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, .85);
+            padding: 30px;
+            border-radius: 25px;
+            width: min(100%, 490px);
+            box-shadow: 0 15px 45px #b85d8020;
+            margin: 20px auto;
+        }
+        
+        .tag {
+            background: #ffe0eb;
+            padding: 7px 14px;
+            display: inline-block;
+            border-radius: 30px;
+            color: #c63d75;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        
+        .crime {
+            background: #fff3f7;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        .crime span {
+            margin-right: 8px;
+        }
+        
+        #response {
+            min-height: 75px;
+            color: #c63d75;
+            font-weight: 600;
+            margin: 20px auto 0;
+        }
+        
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 7s linear forwards;
+            z-index: 0;
+        }
+        
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .cake {
+            font-size: 100px;
+            cursor: pointer;
+            margin: 25px;
+            transition: .3s;
+        }
+        
+        .cake:hover {
+            transform: scale(1.12);
+        }
+        
+        #cakeMessage {
+            color: #d9437c;
+            font-weight: 600;
+            margin: 15px;
+        }
+        
+        .final-message {
+            font-size: 15px;
+            max-width: 550px;
+            margin: 20px auto;
+            color: #765166;
+        }
+        
+        .final-heart {
+            font-size: 55px;
+            animation: heartbeat 1.3s infinite;
+        }
+        
+        @keyframes heartbeat {
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: #e85d91;
+            width: 0;
+            transition: .5s;
+            z-index: 10;
+        }
+        
+        .footer {
+            color: #b58b9e;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+        
+        button:focus-visible {
+            outline: 3px solid #9e315e;
+            outline-offset: 4px;
+        }
+        
+        @media(max-width: 500px) {
+            .card {
+                padding: 23px 18px;
+            }
+            .crime {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress" id="progress"></div>
+
+    <!-- PAGE 1: WELCOME -->
+    <section class="page active" id="page1">
+
+        <div class="emoji">🚨</div>
+
+        <div class="tag">CONFIDENTIAL • TOP SECRET</div>
+
+        <h1>URGENT NOTICE!</h1>
+
+        <h2 style="color:#e85d91">Sarangi's Birthday Alert 🎂</h2>
+
+        <p class="subtitle">
+            A very special human was born today.<br> And honestly... the world is still recovering. 😂
+        </p>
+
+        <div class="card">
+            <h3>⚠️ OFFICIAL ANNOUNCEMENT</h3>
+            <p style="margin-top:12px">
+                The Sister Appreciation Department has opened a special investigation into a certain birthday girl.
+            </p>
+        </div>
+
+        <button class="btn" onclick="nextPage(2)">
+        START INVESTIGATION 🔍
+    </button>
+
+        <div class="footer">Made with love (and a little bit of roasting).</div>
+    </section>
+
+
+    <!-- PAGE 2: INVESTIGATION -->
+    <section class="page" id="page2">
+
+        <div class="emoji">🕵️‍♀️</div>
+
+        <div class="tag">OFFICIAL CASE FILE #2801</div>
+
+        <h2>Meet The Suspect</h2>
+
+        <div class="card">
+            <h2 style="color:#e85d91">SARANGI</h2>
+
+            <p><b>Occupation:</b> Professional Trouble Maker</p>
+            <p><b>Speciality:</b> Creating drama out of nothing.</p>
+            <p><b>Threat Level:</b> Extremely Adorable ⚠️</p>
+
+            <hr style="border:0;border-top:1px dashed #f3b4ca;margin:20px 0">
+
+            <h3>CRIMINAL RECORD 📋</h3>
+
+            <div class="crime">😂 Stealing food without permission.</div>
+            <div class="crime">😈 Annoying her sibling professionally.</div>
+            <div class="crime">🎭 Creating drama for absolutely no reason.</div>
+            <div class="crime">👑 Acting like she owns the entire house.</div>
+            <div class="crime">💅 Being cute and escaping every punishment.</div>
+
+            <p style="margin-top:20px;color:#d9437c">
+                <b>FINAL VERDICT:</b><br> Too precious to be punished. Case dismissed! ❤️
+            </p>
+        </div>
+
+        <button class="btn" onclick="nextPage(3)">
+        CONTINUE TO INTERROGATION 😂
+    </button>
+
+    </section>
+
+
+    <!-- PAGE 3: INTERACTIVE -->
+    <section class="page" id="page3">
+
+        <div class="emoji">🤨</div>
+
+        <h2>Time for some questions!</h2>
+
+        <p class="subtitle">Answer honestly, Sarangi. We are watching. 👀</p>
+
+        <div class="card">
+
+            <h3>1. Who is the most amazing person ever?</h3>
+
+            <button class="btn" onclick="answer(1)">Obviously ME 😎</button>
+
+            <hr style="border:0;border-top:1px dashed #f3b4ca;margin:20px 0">
+
+            <h3>2. Do you deserve unlimited gifts?</h3>
+
+            <button class="btn" onclick="answer(2)">YES, ABSOLUTELY! 🎁</button>
+
+            <hr style="border:0;border-top:1px dashed #f3b4ca;margin:20px 0">
+
+            <h3>3. Who loves you the most?</h3>
+
+            <button class="btn" onclick="answer(3)">My favourite sibling ❤️</button>
+
+            <div id="response"></div>
+        </div>
+
+        <button class="btn" onclick="nextPage(4)">
+        ENOUGH QUESTIONS! SHOW MY SURPRISE 🎉
+    </button>
+
+    </section>
+
+
+    <!-- PAGE 4: CAKE -->
+    <section class="page" id="page4">
+
+        <div class="tag">THE MOMENT YOU'VE BEEN WAITING FOR</div>
+
+        <h2>Happy Birthday!</h2>
+
+        <h1 style="color:#e85d91">Sarangi ❤️</h1>
+
+        <p class="subtitle">Make a wish and tap the cake! 🎂</p>
+
+        <div class="cake" id="cake" onclick="blowCandles()">
+            🎂
+        </div>
+
+        <p id="cakeMessage">✨ Your birthday wish is waiting...</p>
+
+        <button class="btn" id="cakeBtn" onclick="blowCandles()">
+        BLOW THE CANDLES 🕯️
+    </button>
+
+        <div id="continue" style="display:none">
+            <button class="btn" onclick="nextPage(5)">
+            OPEN YOUR FINAL SURPRISE 💌
+        </button>
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 5: HEARTFELT MESSAGE -->
+    <section class="page" id="page5">
+
+        <div class="final-heart">❤️</div>
+
+        <div class="tag">A MESSAGE FROM YOUR FAVOURITE SIBLING</div>
+
+        <h1 style="color:#e85d91">Dear Sarangi,</h1>
+
+        <div class="card">
+
+            <p class="final-message">
+                Okay, jokes apart... 😂
+                <br><br> No matter how much we fight, argue, annoy each other or disagree over the smallest things, you will always be one of the most special people in my life.
+                <br><br> Life would honestly be a lot more boring without your madness, drama and endless entertainment.
+                <br><br> I might not say it every day, but I'm genuinely lucky to have you as my sister.
+                <br><br> May you achieve everything you dream of, keep smiling, stay happy and continue being your crazy self.
+                <br><br>
+
+                <b>Happy Birthday, Sarangi! 🎂</b>
+                <br><br> Love you loads! ❤️
+            </p>
+
+            <h2 style="color:#e85d91">Stay Crazy. Stay Amazing.</h2>
+
+        </div>
+
+        <div class="emoji">🥳🎁💗</div>
+
+        <button class="btn" onclick="celebrate()">
+        ONE LAST CELEBRATION! 🎉
+    </button>
+
+        <button class="btn secondary" onclick="restart()">
+        REPLAY THE SURPRISE ↻
+    </button>
+
+        <div class="footer">
+            Specially created for Sarangi • With unlimited love ❤️
+        </div>
+
+    </section>
+
+
+    <script>
+        // PAGE NAVIGATION
+        function nextPage(number) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            document.getElementById('page' + number).classList.add('active');
+
+            document.getElementById('progress').style.width =
+                (number * 20) + '%';
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+
+        // INTERACTIVE ANSWERS
+        function answer(number) {
+
+            const response = document.getElementById('response');
+
+            const messages = {
+                1: "Correct! Self-confidence level: 1000%. Reality check pending. 😂",
+                2: "Request approved! Birthday law says we cannot refuse today. 🎁",
+                3: "CORRECT! Your sibling deserves a lifetime achievement award. 🏆❤️"
+            };
+
+            response.innerHTML = messages[number];
+
+            response.animate([{
+                opacity: 0,
+                transform: 'scale(.8)'
+            }, {
+                opacity: 1,
+                transform: 'scale(1)'
+            }], {
+                duration: 400
+            });
+        }
+
+
+        // CAKE SURPRISE
+        let candlesBlown = false;
+
+        function blowCandles() {
+
+            if (candlesBlown) return;
+
+            candlesBlown = true;
+
+            document.getElementById('cake').innerHTML = "🍰";
+
+            document.getElementById('cakeMessage').innerHTML =
+                "WISH GRANTED! MAY ALL YOUR DREAMS COME TRUE! ✨";
+
+            document.getElementById('cakeBtn').style.display = 'none';
+
+            document.getElementById('continue').style.display = 'block';
+
+            confetti();
+        }
+
+
+        // FLOATING HEARTS
+        function createHeart() {
+
+            const heart = document.createElement('div');
+
+            heart.className = 'heart';
+
+            const hearts = ['❤️', '💗', '💕', '✨', '🌸', '💖'];
+
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left = Math.random() * 100 + 'vw';
+
+            heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 1000);
+
+
+        // CONFETTI
+        function confetti() {
+
+            const colors = ['#ff5c9a', '#ffcf70', '#a78bfa', '#72d6b0', '#ff8b8b'];
+
+            for (let i = 0; i < 130; i++) {
+
+                const piece = document.createElement('div');
+
+                piece.style.position = 'fixed';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = '-15px';
+                piece.style.width = '9px';
+                piece.style.height = '12px';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.borderRadius = '3px';
+                piece.style.zIndex = '100';
+                piece.style.pointerEvents = 'none';
+
+                document.body.appendChild(piece);
+
+                const x = (Math.random() - .5) * 300;
+                const duration = 1500 + Math.random() * 2000;
+
+                const animation = piece.animate([{
+                    transform: 'translate(0,0) rotate(0deg)',
+                    opacity: 1
+                }, {
+                    transform: `translate(${x}px, 105vh) rotate(${Math.random()*900}deg)`,
+                    opacity: 0
+                }], {
+                    duration: duration,
+                    easing: 'ease-out'
+                });
+
+                animation.onfinish = () => piece.remove();
+            }
+        }
+
+
+        // FINAL CELEBRATION
+        function celebrate() {
+            confetti();
+
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+
+        // REPLAY
+        function restart() {
+
+            candlesBlown = false;
+
+            document.getElementById('cake').innerHTML = '🎂';
+
+            document.getElementById('cakeMessage').innerHTML =
+                '✨ Your birthday wish is waiting...';
+
+            document.getElementById('cakeBtn').style.display = 'inline-block';
+
+            document.getElementById('continue').style.display = 'none';
+
+            document.getElementById('response').innerHTML = '';
+
+            nextPage(1);
+        }
+    </script>
+
+</body>
+
+</html>
